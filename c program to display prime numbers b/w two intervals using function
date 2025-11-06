@@ -1,0 +1,37 @@
+#include <stdio.h>
+#include <stdbool.h> 
+bool isPrime(int n) {
+    if (n <= 1) {
+        return false;
+    }
+    for (int i = 2; i * i <= n; i++) {
+        if (n % i == 0) {
+            return false;
+        }
+    }
+     return true;
+}
+int main() {
+    int start, end;
+    bool found_prime = false;
+
+    printf("(Interval start and end, e.g., 10 50): ");
+    if (scanf("%d %d", &start, &end) != 2 || start < 1 || end < 1 || start > end) {
+        printf("Invalid input. Please enter two positive integers where the start is less than or equal to the end.\n");
+        return 1;
+    }
+
+    printf("\n%d:\n", start, end);
+    for (int i = start; i <= end; i++) {
+        if (isPrime(i)) {
+            printf("%d ", i);
+            found_prime = true;
+        }
+    }
+    if (!found_prime) {
+        printf("\n");
+    }
+
+    printf("\n");
+    return 0;
+}
